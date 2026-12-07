@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Details That Make Disney World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap" rel="stylesheet">
+
+<style>
+
+#disney-world-flip {
+  --text: #1C1C1C;
+  --muted: #2F2F32;
+  --accent: #D9B66F;
+  --cream: #F5EBDD;
+  --blue: #AFC5DE;
+
+  font-family: "Bree Serif", Georgia, serif;
+  color: var(--text);
+  width: 100%;
+  background: var(--blue);
+  padding: 40px 0;
+}
+
+#disney-world-flip * {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+#disney-world-flip .bbf-header {
+  text-align: center;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+}
+
+#disney-world-flip .bbf-header h2 {
+  font-family: "Bree Serif", Georgia, serif;
+  color: var(--text);
+  margin: 0 0 16px;
+  font-size: 46px;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+#disney-world-flip .bbf-header p {
+  max-width: 850px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* GRID */
+#disney-world-flip .bbf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* CARDS */
+#disney-world-flip .bbf-card {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  perspective: 1200px;
+  border-radius: 34px;
+}
+
+#disney-world-flip .bbf-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s ease;
+  transform-style: preserve-3d;
+}
+
+#disney-world-flip .bbf-card.is-flipped .bbf-card-inner {
+  transform: rotateY(180deg);
+}
+
+#disney-world-flip .bbf-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 34px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--cream);
+  border: 2px solid rgba(217, 182, 111, 0.55);
+}
+
+/* FRONT */
+#disney-world-flip .bbf-front {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+#disney-world-flip .bbf-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+  border-radius: 24px;
+  margin-bottom: 16px;
+}
+
+#disney-world-flip .bbf-title {
+  font-family: "Bree Serif", Georgia, serif;
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 800;
+  margin: 0;
+  padding-left: 13px;
+  border-left: 5px solid var(--accent);
+  color: var(--text);
+}
+
+#disney-world-flip .bbf-flip-label {
+  margin-top: auto;
+  padding-top: 15px;
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* BACK */
+#disney-world-flip .bbf-back {
+  transform: rotateY(180deg);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+#disney-world-flip .bbf-back h3 {
+  font-family: "Bree Serif", Georgia, serif;
+  font-size: 23px;
+  line-height: 1.25;
+  margin: 0 0 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+#disney-world-flip .bbf-back p {
+  font-size: 16px;
+  line-height: 1.45;
+  margin: 0;
+  color: var(--muted);
+}
+
+#disney-world-flip .bbf-back p + p {
+  margin-top: 16px;
+}
+
+#disney-world-flip .bbf-back p strong {
+  color: var(--text);
+}
+
+#disney-world-flip .bbf-source {
+  margin-top: 14px;
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+#disney-world-flip .bbf-source a {
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+#disney-world-flip .bbf-back .bbf-flip-label {
+  margin-top: 12px;
+  padding-top: 0;
+}
+
+/* FLIP BUTTON */
+#disney-world-flip .bbf-button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 34px;
+  z-index: 10;
+}
+
+#disney-world-flip .bbf-button:focus-visible {
+  outline: 4px solid var(--accent);
+  outline-offset: 5px;
+}
+
+/* FOOTER */
+#disney-world-flip .bbf-footer {
+  max-width: 1000px;
+  margin: 35px auto 0;
+  padding: 0 20px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  #disney-world-flip .bbf-card-inner {
+    transition: none;
+  }
+}
+
+/* TABLET */
+@media (max-width: 800px) {
+  #disney-world-flip .bbf-grid {
+    grid-template-columns: 1fr;
+    max-width: 550px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  #disney-world-flip {
+    padding: 30px 0;
+  }
+
+  #disney-world-flip .bbf-header h2 {
+    font-size: 34px;
+  }
+
+  #disney-world-flip .bbf-header p {
+    font-size: 16px;
+  }
+
+  #disney-world-flip .bbf-grid {
+    padding: 0 15px;
+    gap: 20px;
+  }
+
+  #disney-world-flip .bbf-card {
+    height: 400px;
+  }
+
+  #disney-world-flip .bbf-front {
+    padding: 18px;
+  }
+
+  #disney-world-flip .bbf-image {
+    height: 220px;
+  }
+
+  #disney-world-flip .bbf-title {
+    font-size: 22px;
+  }
+
+  #disney-world-flip .bbf-back {
+    padding: 22px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+<div id="disney-world-flip">
+
+  <div class="bbf-header">
+    <h2>The Details That Make Disney World</h2>
+    <p>
+      Disney World uses more than attractions to tell a story. Flip each card
+      to explore how architecture, landscaping, scent and other details help create immersive environments.
+    </p>
+  </div>
+
+  <div class="bbf-grid">
+
+    <!-- ARCHITECTURE -->
+    <div class="bbf-card">
+      <div class="bbf-card-inner">
+        <div class="bbf-face bbf-front">
+          <img class="bbf-image"
+            src="https://static.tildacdn.com/tila6561-6666-4337-a465-373966356531/kaleb-tapp-CpPXgfmPj.png"
+            alt="Cinderella Castle at Magic Kingdom">
+          <h3 class="bbf-title">Architecture</h3>
+          <div class="bbf-flip-label">FLIP TO EXPLORE →</div>
+        </div>
+
+        <div class="bbf-face bbf-back">
+          <h3>A building can tell a story before you step inside.</h3>
+          <p>Architecture is the first things guests see when entering a themed environment. At Magic Kingdom, Cinderella's Castle uses height and a unique design to establish a recognizable fairytale setting.</p>
+          <p><strong>In this photo:</strong> Blue-and-gold towers, pointed roofs and arches give the castle its storybook appearance. Its height and central location makes it a key visual focal point.</p>
+          <div class="bbf-flip-label">← FLIP BACK</div>
+          <div class="bbf-source">
+            Photo: Photo by
+            <a href="https://unsplash.com/@kalebtapp?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">kaleb tapp</a>
+            on
+            <a href="https://unsplash.com/photos/a-statue-of-a-man-in-front-of-a-castle-CpPXgfmPjJY?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+          </div>
+        </div>
+        <button class="bbf-button" type="button" aria-label="Flip Architecture card" aria-pressed="false"></button>
+      </div>
+    </div>
+
+    <!-- LANDSCAPE -->
+    <div class="bbf-card">
+      <div class="bbf-card-inner">
+        <div class="bbf-face bbf-front">
+          <img class="bbf-image"
+            src="https://static.tildacdn.com/tila6630-3363-4639-a466-373239366239/matt-benson-pfr_bYye.jpg"
+            alt="Themed landscape in Pandora – The World of Avatar">
+          <h3 class="bbf-title">Landscape</h3>
+          <div class="bbf-flip-label">FLIP TO EXPLORE →</div>
+        </div>
+
+        <div class="bbf-face bbf-back">
+          <h3>The environment extends beyond the buildings.</h3>
+          <p>Once the architecture establishes the setting, landscaping helps make the world feel complete. Pandora - The World of Avatar combines natural elements and imaginative rock formations to create an environment that feels separate from the outside world.</p>
+          <p><strong>In this photo:</strong> Floating rock formations, lush plants and winding pathways appear to grow naturally from the environment.</p>
+          <div class="bbf-flip-label">← FLIP BACK</div>
+          <div class="bbf-source">
+            Photo: Photo by
+            <a href="https://unsplash.com/@mattgyver?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Matt Benson</a>
+            on
+            <a href="https://unsplash.com/photos/a-large-tree-covered-in-vines-next-to-a-lush-green-forest-pfr_bYyeF70?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+          </div>
+        </div>
+        <button class="bbf-button" type="button" aria-label="Flip Landscape card" aria-pressed="false"></button>
+      </div>
+    </div>
+
+    <!-- COLOR PALETTE & PATTERNS -->
+    <div class="bbf-card">
+      <div class="bbf-card-inner">
+        <div class="bbf-face bbf-front">
+          <img class="bbf-image"
+            src="https://static.tildacdn.com/tila3438-3766-4134-b137-653933616639/brian-mcgowan-_uPTvT.jpg"
+            alt="Star Wars: Galaxy's Edge immersive land set in the remote outpost of Black Spire on the planet Batuu">
+          <h3 class="bbf-title">Color Palette & Patterns</h3>
+          <div class="bbf-flip-label">FLIP TO EXPLORE →</div>
+        </div>
+
+        <div class="bbf-face bbf-back">
+          <h3>The color palette and materials work together to create a cohesive look.</h3>
+          <p>Beyond the larger landscape, color and material choices help establish the astmopshere. Galaxy's Edge uses a visual style to bring the Star Wars universe to life.</p>
+          <p><strong>In this photo:</strong> Muted colors, weathered surfaces and industrial textures created a lived-in appearance. These choices make the environment feel like a functioning outpost, rather than a themed land.</p>
+          <div class="bbf-flip-label">← FLIP BACK</div>
+          <div class="bbf-source">
+            Photo: Photo by
+            <a href="https://unsplash.com/@sushioutlaw?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Brian McGowan</a>
+            on
+            <a href="https://unsplash.com/photos/a-star-wars-vehicle-is-parked-in-front-of-a-mountain-_uPTvTlwO0g?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+          </div>
+        </div>
+        <button class="bbf-button" type="button" aria-label="Flip Color Palette and Patterns card" aria-pressed="false"></button>
+      </div>
+    </div>
+
+    <!-- SIGNS & STOREFRONTS -->
+    <div class="bbf-card">
+      <div class="bbf-card-inner">
+        <div class="bbf-face bbf-front">
+          <img class="bbf-image"
+            src="https://static.tildacdn.com/tila6635-3734-4330-a266-626336373136/noroot.png"
+            alt="Main Street, U.S.A. storefronts">
+          <h3 class="bbf-title">Signs & Storefronts</h3>
+          <div class="bbf-flip-label">FLIP TO EXPLORE →</div>
+        </div>
+
+        <div class="bbf-face bbf-back">
+          <h3>The signage and storefronts work together to create a cohesive look.</h3>
+          <p>Signs and storefronts help establish the personality of a themed environment. Main Street U.S.A., recreates the charm of a twentieth-century American town through these details.</p>
+          <p><strong>In this photo:</strong> Typography, detailed windows and designed storefronts give the street the appearance of a real town. The signage contributes to the overall story, helping guests feel like they have stepped into a different time.</p>
+          <div class="bbf-flip-label">← FLIP BACK</div>
+          <div class="bbf-source">Photo: Nik Goodner on Unsplash</div>
+        </div>
+        <button class="bbf-button" type="button" aria-label="Flip Signs and Storefronts card" aria-pressed="false"></button>
+      </div>
+    </div>
+
+    <!-- FOCAL POINTS & DETAILS -->
+    <div class="bbf-card">
+      <div class="bbf-card-inner">
+        <div class="bbf-face bbf-front">
+          <img class="bbf-image"
+            src="https://static.tildacdn.com/tila6237-6464-4536-b662-376563323735/noroot.png"
+            alt="Sunset Boulevard in Hollywood Studios">
+          <h3 class="bbf-title">Focal Points & Details</h3>
+          <div class="bbf-flip-label">FLIP TO EXPLORE →</div>
+        </div>
+
+        <div class="bbf-face bbf-back">
+          <h3>Every detail contributes to the story.</h3>
+          <p>Beyond the main buildings, smaller details give an environment personality. Disney Imagineers use props, decorations and intentionally aged finishes to make spaces feel authentic.</p>
+          <p><strong>In this photo:</strong> Decorative objects and props, like the Hollywood Tower of Terror, help establish the time period of the environment. Rather than serving as a simple backdrop, these elements make the street feel like a place of its own.</p>
+          <div class="bbf-flip-label">← FLIP BACK</div>
+          <div class="bbf-source">
+            Photo: Photo by
+            <a href="https://unsplash.com/@joshrich__?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Josh Rich</a>
+            on
+            <a href="https://unsplash.com/photos/a-crowd-of-people-walking-down-a-street-next-to-tall-buildings-gNnGQC7tGl0?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+          </div>
+        </div>
+        <button class="bbf-button" type="button" aria-label="Flip Focal Points and Details card" aria-pressed="false"></button>
+      </div>
+    </div>
+
+    <!-- SOUNDSCAPES -->
+    <div class="bbf-card">
+      <div class="bbf-card-inner">
+        <div class="bbf-face bbf-front">
+          <img class="bbf-image"
+            src="https://static.tildacdn.net/tila6533-6164-4130-a133-623231623863/kyle-desantis-bJ8r8k.jpg"
+            alt="Tiana's Bayou Attraction in New Orleans Port at Magic Kingdom">
+          <h3 class="bbf-title">Soundscapes</h3>
+          <div class="bbf-flip-label">FLIP TO EXPLORE →</div>
+        </div>
+
+        <div class="bbf-face bbf-back">
+          <h3>Sounds influence the experience.</h3>
+          <p>While visual details establish much of the environment's identity, storytelling doesn't stop there. Music and environmental sounds help make a location feel active.</p>
+          <p><strong>In this photo:</strong> Imagineers use sound design within attractions, like the Rock n' Rollercoaster to draw guests into the time period and keep them engaged. This attraction offers a uniqe experience as each ride has a different soundtrack.</p>
+          <div class="bbf-flip-label">← FLIP BACK</div>
+          <div class="bbf-source">
+            Photo: Photo by
+            <a href="https://unsplash.com/@kydesantis72?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Kyle DeSantis</a>
+            on
+            <a href="https://unsplash.com/photos/red-and-white-electric-guitar-bJ8r8kcSWps?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+          </div>
+        </div>
+        <button class="bbf-button" type="button" aria-label="Flip Soundscapes card" aria-pressed="false"></button>
+      </div>
+    </div>
+
+    <!-- SCENT -->
+    <div class="bbf-card">
+      <div class="bbf-card-inner">
+        <div class="bbf-face bbf-front">
+          <img class="bbf-image"
+            src="https://static.tildacdn.com/tila6631-6531-4731-b835-666662663033/pexels-katiebrittle-.jpg"
+            alt="Soarin' Around the World attraction">
+          <h3 class="bbf-title">Scent</h3>
+          <div class="bbf-flip-label">FLIP TO EXPLORE →</div>
+        </div>
+
+        <div class="bbf-face bbf-back">
+          <h3>A scent can complete the experience.</h3>
+          <p>Disney uses scent to add another layer into its experiences. When paired with visual details and sound, aromas can help guests feel more connected to the world around them.</p>
+          <p><strong>In this photo:</strong> Within Journey into Imagination with Figment, the smell of Skunk is sprayed into the air as they are entered into a five senses lab, making this attraction unique and memorable.</p>
+          <div class="bbf-flip-label">← FLIP BACK</div>
+          <div class="bbf-source">Photo: Photo by Katie Brittle on Unsplash</div>
+        </div>
+        <button class="bbf-button" type="button" aria-label="Flip Scent card" aria-pressed="false"></button>
+      </div>
+    </div>
+
+    <!-- SCALE -->
+    <div class="bbf-card">
+      <div class="bbf-card-inner">
+        <div class="bbf-face bbf-front">
+          <img class="bbf-image"
+            src="https://static.tildacdn.com/tila6334-3361-4536-a133-303164623564/brad-pouncey-2E5F5eR.jpg"
+            alt="Toy Story Land at Hollywood Studios">
+          <h3 class="bbf-title">Scale</h3>
+          <div class="bbf-flip-label">FLIP TO EXPLORE →</div>
+        </div>
+
+        <div class="bbf-face bbf-back">
+          <h3>Changing the size can affect the entire experience.</h3>
+          <p>Imagineering also considers how guests physically experience the spaces around them. Toy Story Land uses oversized toys to make guests feel as they have shrunk and stepped into Andy's backyard.</p>
+          <p><strong>In this photo:</strong> Giant blocks, crayons and other toys make the surrounding environment appear much larger. By changing the proportions of familiar objections, Imagineering creates the feeling of being toy-sized.</p>
+          <div class="bbf-flip-label">← FLIP BACK</div>
+          <div class="bbf-source">
+            Photo: Photo by
+            <a href="https://unsplash.com/@bradpouncey?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Brad Pouncey</a>
+            on
+            <a href="https://unsplash.com/photos/roller-coaster-passing-through-rail-2E5F5eROTIY?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+          </div>
+        </div>
+        <button class="bbf-button" type="button" aria-label="Flip Scale card" aria-pressed="false"></button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bbf-footer">
+    AI tools were used to help develop and troubleshoot the code for this element.
+    Information summarized from Walt Disney Imagineering and Disney Parks resources.
+    Images are credited on individual cards.
+  </div>
+
+</div>
+
+<script>
+(function () {
+  const root = document.getElementById("disney-world-flip");
+  if (!root) return;
+
+  const cards = root.querySelectorAll(".bbf-card");
+
+  cards.forEach(function (card) {
+    const button = card.querySelector(".bbf-button");
+
+    button.addEventListener("click", function () {
+      const flipped = card.classList.toggle("is-flipped");
+      button.setAttribute("aria-pressed", flipped ? "true" : "false");
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
