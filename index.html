@@ -10,6 +10,21 @@
 
 <style>
 
+/* Remove default white space around the embedded page */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #AFC5DE;
+}
+
+body {
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
 #disney-world-flip {
   --text: #1C1C1C;
   --muted: #2F2F32;
@@ -19,7 +34,10 @@
 
   font-family: "Bree Serif", Georgia, serif;
   color: var(--text);
+  display: block;
   width: 100%;
+  max-width: 100%;
+  margin: 0;
   background: var(--blue);
   padding: 40px 0;
 }
